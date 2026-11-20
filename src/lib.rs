@@ -201,7 +201,9 @@ impl Default for TenpinParams {
         let demo = &demos::ALL[0];
         Self {
             editor_state: EguiState::from_size(editor::WIDTH, editor::HEIGHT),
-            patterns: RwLock::new(demo.steps()),
+            // Empty, so a DAW's transport doesn't start a beat on top of its own MIDI. The
+            // standalone app fills in the demo in `initialize`.
+            patterns: RwLock::new(vec![Step::default(); PATTERNS * CHANNELS * STEPS]),
             paths: RwLock::new(vec![String::new(); CHANNELS]),
             master: gain_param("Master".into(), -6.0),
             room: pct_param("Room".into(), 0.35),
@@ -383,8 +385,14 @@ impl Plugin for Tenpin {
         &mut self,
         _audio_io_layout: &AudioIOLayout,
         buffer_config: &BufferConfig,
-        _context: &mut impl InitContext<Self>,
+        context: &mut impl InitContext<Self>,
     ) -> bool {
+        if context.plugin_api() == PluginApi::Standalone {
+            let mut patterns = self.params.patterns.write().unwrap();
+            if patterns.iter().all(|s| *s == Step::default()) {
+                *patterns = demos::ALL[0].steps();
+            }
+        }
         self.sample_rate = buffer_config.sample_rate;
         self.reverb = reverb::Reverb::new(self.sample_rate);
         library::all();

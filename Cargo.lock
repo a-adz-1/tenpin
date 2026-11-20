@@ -3071,6 +3071,7 @@ dependencies = [
 name = "tenpin"
 version = "0.1.0"
 dependencies = [
+ "clap-sys",
  "hound",
  "nih_plug",
  "nih_plug_egui",
