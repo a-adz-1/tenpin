@@ -3,6 +3,9 @@
 A ten-channel sample drum machine with a step sequencer. Runs as a **VST3** or **CLAP** plugin
 in any DAW, or on its own as a **standalone app**.
 
+Tenpin belongs to the Lathe family of music tools, alongside the Lathe DAW, but it stands on its own:
+it works in any DAW that loads VST3 or CLAP plugins.
+
 ## Features
 
 - Ten channels, each with its own sample, level, pan, pitch, decay, tone and start point, plus
